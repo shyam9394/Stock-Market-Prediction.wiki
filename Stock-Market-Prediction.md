@@ -309,8 +309,8 @@ Extracting month and year and putting it in the same column.
 `lst = [forecast_monthly]`
 
 
-`for column in lst:`
-   `column.loc[column["month_int"] == 1, "month"] = "January"`
+`for column in lst:`     
+   `column.loc[column["month_int"] == 1, "month"] = "January"`  
    `column.loc[column["month_int"] == 2, "month"] = "February"`  
    `column.loc[column["month_int"] == 3, "month"] = "March"`  
    `column.loc[column["month_int"] == 4, "month"] = "April"`  
@@ -319,7 +319,7 @@ Extracting month and year and putting it in the same column.
    `column.loc[column["month_int"] == 7, "month"] = "July"`  
    `column.loc[column["month_int"] == 8, "month"] = "August`"  
    `column.loc[column["month_int"] == 9, "month"] = "September"`  
-   `column.loc[column["month_int"] == 10, "month"] = "October"` 
+   `column.loc[column["month_int"] == 10, "month"] = "October"`   
    `column.loc[column["month_int"] == 11, "month"] = "November"`  
    `column.loc[column["month_int"] == 12, "month"] = "December"`
     
@@ -327,12 +327,15 @@ Extracting month and year and putting it in the same column.
 `forecast_monthly['season'] = np.nan`  
 `lst2 = [forecast_monthly]`
 
-for column in lst2:
-    column.loc[(column['month_int'] > 2) & (column['month_int'] <= 5), 'Season'] = 'Spring'
-    column.loc[(column['month_int'] > 5) & (column['month_int'] <= 8), 'Season'] = 'Summer'
-    column.loc[(column['month_int'] > 8) & (column['month_int'] <= 11), 'Season'] = 'Autumn'
-    column.loc[column['month_int'] <= 2, 'Season'] = 'Winter'
-    column.loc[column['month_int'] == 12, 'Season'] = 'Winter'
+`for column in lst2:`   
+    `column.loc[(column['month_int'] > 2) & (column['month_int'] <= 5), 'Season'] = 'Spring' `
+  
+    `column.loc[(column['month_int'] > 5) & (column['month_int'] <= 8), 'Season'] = 'Summer'` 
+  
+    `column.loc[(column['month_int'] > 8) & (column['month_int'] <= 11), 'Season'] = 'Autumn'` 
+
+    `column.loc[column['month_int'] <= 2, 'Season'] = 'Winter'`  
+    `column.loc[column['month_int'] == 12, 'Season'] = 'Winter'`
     
     
 
@@ -340,58 +343,80 @@ for column in lst2:
 
 #### Creating Seasonality Columns (Barplots that describe the average trend per Season for each year)
 ##### Create different axes by Year
-df_2013 = forecast_monthly.loc[(forecast_monthly["year"] == 2013)]
-df_2014 = forecast_monthly.loc[(forecast_monthly["year"] == 2014)]
-df_2015 = forecast_monthly.loc[(forecast_monthly["year"] == 2015)]
-df_2016 = forecast_monthly.loc[(forecast_monthly["year"] == 2016)]
-df_2017 = forecast_monthly.loc[(forecast_monthly["year"] == 2017)]
-df_2018 = forecast_monthly.loc[(forecast_monthly["year"] == 2018)]
+
+`df_2013 = forecast_monthly.loc[(forecast_monthly["year"] == 2013)]`  
+`df_2014 = forecast_monthly.loc[(forecast_monthly["year"] == 2014)]`  
+`df_2015 = forecast_monthly.loc[(forecast_monthly["year"] == 2015)]`  
+`df_2016 = forecast_monthly.loc[(forecast_monthly["year"] == 2016)]`  
+`df_2017 = forecast_monthly.loc[(forecast_monthly["year"] == 2017)]`  
+`df_2018 = forecast_monthly.loc[(forecast_monthly["year"] == 2018)]`
 
 
-f, ((ax1, ax2, ax3), (ax4, ax5, ax6)) = plt.subplots(2, 3, figsize=(16,12))
+`f, ((ax1, ax2, ax3), (ax4, ax5, ax6)) = plt.subplots(2, 3, figsize=(16,12))`
 
 
 ##### Year 2013
-sb.pointplot(x="Season", y="trend",
-                    data=df_2013, ax=ax1, color="g")
+`sb.pointplot(x="Season", y="trend",`
+                    `data=df_2013, ax=ax1, color="g")`
 
 ##### Year 2014
-sb.pointplot(x="Season", y="trend",
-                    data=df_2014, ax=ax2, color="r")
+`sb.pointplot(x="Season", y="trend",`
+                    `data=df_2014, ax=ax2, color="r")`
 
 ##### Year 2015
-sb.pointplot(x="Season", y="trend",
-                    data=df_2015, ax=ax3, color="r")
+`sb.pointplot(x="Season", y="trend",`
+                    `data=df_2015, ax=ax3, color="r")`
 
 
 ##### Year 2016
-sb.pointplot(x="Season", y="trend",
-                    data=df_2016, ax=ax4, color="g")
+`sb.pointplot(x="Season", y="trend",`
+                    `data=df_2016, ax=ax4, color="g")`
 
 ##### Year 2017
-sb.pointplot(x="Season", y="trend",
-                    data=df_2017, ax=ax5, color="g")
+`sb.pointplot(x="Season", y="trend",`
+                    `data=df_2017, ax=ax5, color="g")`
 
 ##### Year 2018
-sb.pointplot(x="Season", y="trend",
-                    data=df_2018, ax=ax6, color="g")
+`sb.pointplot(x="Season", y="trend",`
+                    `data=df_2018, ax=ax6, color="g")`
 
-ax1.set_title("Year 2013")
-ax2.set_title("Year 2014")
-ax3.set_title("Year 2015")
-ax4.set_title("Year 2016")
-ax5.set_title("Year 2017")
-ax6.set_title("Year 2018")
+`ax1.set_title("Year 2013")`  
+`ax2.set_title("Year 2014")`  
+`ax3.set_title("Year 2015")`  
+`ax4.set_title("Year 2016")`  
+`ax5.set_title("Year 2017")`  
+`ax6.set_title("Year 2018")`
 
 #### Oil dips
 ##### September 2014 and June 2015
-ax2.annotate('First Major \n Oil Price \n Decline \n(Starts Here)', xy=(3, 44), xytext=(2.8,38.5),
-            arrowprops=dict(facecolor='#FE2E2E', shrink=0.1),
-            )
+`ax2.annotate('First Major \n Oil Price \n Decline \n(Starts Here)', xy=(3, 44), xytext=(2.8,38.5),`
+            `arrowprops=dict(facecolor='#FE2E2E', shrink=0.1),)`
 
 
-ax3.annotate('Second \n Major \n Oil Price \n Decline \n(Starts Here)', xy=(1, 46.8), xytext=(1,44),
-            arrowprops=dict(facecolor='#FE2E2E', shrink=0.1),
-            )
+`ax3.annotate('Second \n Major \n Oil Price \n Decline \n(Starts Here)', xy=(1, 46.8), xytext=(1,44),`
+            `arrowprops=dict(facecolor='#FE2E2E', shrink=0.1),)`
+
+
+
+
+
+
+![](https://lh3.googleusercontent.com/QDAcv-eUVBJMgb27TgF68Hu-ltRHqJG-oYocJZNTFkLf0gh3Bl3ikIPkhvHlReKlqIGLdEb1lTTz4IWybRWQyXCRMel2Gp1787OGuRPmfz4BIfrVMXV_tm0elIkdWr1AGee2gkPyfZFQfpVk3N4sVotBpoS4_ZcUIGa6oxzp6Cn0wNf575Q7LjeW7AknSf32KjXhlFEtrRY9TdUZd9m6Ikef7LZlE9L6UauGS7elKuw-ptNRwUhd9saWna82EwT5NU8cYuD0VYk6PLHjeCPx4rnu-Ornf0Hbe_pgFedLZXncl8uYqlSFwnVqp7K4osC7os8lJoeL5dRJYEL6GZsoQEjLz2-m14HBNLqt38FociYbhHRkjgbygbD-Kp66pWGaXlVJXgyXh3laqu7G0ORq1yYP3F9g0nQmTXQAPVEi-mYK1dprMF6DfMnkZRF7eRf9MCe5cGScq2siGhBZrNQbTj29zNPjLk4HC5_VVQbCkodGhtyNu580DBuuA9P3ONOGR8-F9V_4WWemrIz9Rin-MeANEgcKazbeNQQd-m9kxWqaQBML5TWiFzVuhQkckIdLd35rNQMgdkbx5IW1L-O7uzZH8amIHttxdZZPPrTG2YwGMGYe9yCiVrP-nmrhH4w=w389-h242-no)
+
+
+
+
+
+
+
+Various charts that signify seasonal trends, oil price change etc.
+
+
+
+
+
+
+
+
 
 
