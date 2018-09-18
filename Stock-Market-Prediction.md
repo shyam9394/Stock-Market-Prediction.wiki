@@ -5,32 +5,96 @@ Stock market is a very important part of economy of a country. Stocks have been 
 
 Predicting stock prices using machine learning is an amazing option if people are unsure with choosing stocks. Prophet, an essential Facebook library is straight for approach predict future values of an element.
 
+In this project, the stock prices of ebay and Delta Airlines have been predicted. There are several factors that affect stock prices, and some factors are discussed briefly.
+
 ## Prophet
 Facebook's research team came with an easy implementation of forecasting using a powerful library called Prophet. The prophet blog states that an analyst rarely produces accurate forecasting data. This is one of the reasons why Facebook came up with an easier approach to solve complex problems that forecasts results. Prophet's team main goal is to to make it easier for experts and non-experts to make high quality forecasts that keep up with demand.
 
-##Seaborn
+## Seaborn
 Seaborn is a Python data visualization library based on matplotlib.It provides a high-level interface for drawing attractive and informative statistical graphics.
+
+
 
 ## Implementation
 ### Importing libraries
 
-`import numpy as np`  
- An essential library used for scientific computation.
+`import numpy as np`     
+An essential library used for scientific computation.
 
-`import matplotlib.pyplot as plt`
+`import matplotlib.pyplot as plt`    
 Used for creating charts.
 
 `import pandas as pd`
 This library handles files.
 
-`import datetime as dt`
+`import datetime as dt`    
 The datetime library contains classes for manipulating date and time in simple and complex ways.
 
-`import seaborn as sb`
+`import seaborn as sb`    
 Seaborn is a library based on matplotlib. It helps creating complex yet beautiful illustrations.
 
-`from fbprophet import Prophet`
-The fbprophet is a library used for predicting future values
+`from fbprophet import Prophet`    
+The fbprophet is a library used for predicting future values.
+
+`import warnings`    
+This library is used to handle various warning.
 
 
-import warnings
+### Importing the dataset
+`stockdata = pd.read_csv('Stockprices.csv')`    
+The stock data was taken from Kaggle. The dataset contains stock prices of S&P companies between 2014 and 2018. 
+
+`stockdata.head()`
+
+`stockdata.describe()`
+
+### Section 1: Predicting ebay's stocks
+#### Cleaning data
+
+`ebay = stockdata.loc[stockdata["Name"]=="EBAY"]`    
+Creating a new dataset that contains only 'EBAY' stocks
+
+`ebay.info()`   
+Gives datatype of each column
+
+`ebay.head()`
+
+`ebay_df = ebay.copy()`   
+Copying ebay dataframe to ebay_df dataframe to avoid setting warning
+
+`ebay_df.loc[:,'date'] = pd.to_datetime(ebay_df.loc[:,'date'], format = '%Y/%m/%d')`   
+Converting datatype of date to datetime 64
+
+`ebay_df.info()`
+
+#### Plotting of ebay stock price 
+
+##### First plot(Close)
+`f, (ax1, ax2) = plt.subplots(1,2, figsize=(14,5))`   
+`ax1.plot(ebay_df['date'],ebay_df['close'])`   
+`ax1.set_xlabel('Date',fontsize = 12)`   
+`ax1.set_ylabel('Stock Price', fontsize=12)`   
+`ax1.set_title('Ebay Close Price History')`
+
+##### Second subplot(High)
+`ax1.plot(ebay_df['date'],ebay_df['high'],color='green')`  
+`ax1.set_xlabel('Date',fontsize=12)`   
+`ax1.set_ylabel('Stock Price',fontsize = 12)`   
+`ax1.set_title('ebay High Price History')`
+
+##### Third subplot(Low)
+ax1.plot(ebay_df['date'],ebay_df['low'],color='red')
+ax1.set_xlabel('Date',fontsize=12)
+ax1.set_ylabel('Stock Price',fontsize=12)
+ax1.set_title('ebay Low Price History')
+
+##### Fourth subplot(Volume)
+ax2.plot(ebay_df['date'],ebay_df['volume'], color='purple')
+ax2.set_xlabel('Date',fontsize=12)
+ax2.set_ylabel('Stock Price', fontsize = 12)
+ax2.set_title('ebay Volume History')
+
+
+
+
+
