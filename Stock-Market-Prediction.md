@@ -39,6 +39,8 @@ The fbprophet is a library used for predicting future values.
 `import warnings`    
 This library is used to handle various warning.
 
+`import matplotlib.dates as mdates` 
+
 
 ### Importing the dataset
 `stockdata = pd.read_csv('Stockprices.csv')`    
@@ -109,17 +111,45 @@ Renaming columns to plot charts with ease.
 
 ##### Using Prophet class from fbProphet library
 `model = Prophet()`   
-`model.fit(ppt_df)`
+`model.fit(ppt_df)`   
 Creating an object(model) and fitting it on the dataframe (ppt_df).
 
-`future_prices=model.make_future_dataframe(periods=365)`
+`future_prices=model.make_future_dataframe(periods=365)`   
 Creating 365 future dates in addition to the existing dates on the dateframe (ppt_df) using make_future_dataframe method.
 
-`forecast = model.predict(future_prices)`   
+`forecast = model.predict(future_prices)`    
+ Creating a dataframe that contains the predicted prices.
+
 `forecast[['ds','yhat','yhat_lower','yhat_upper']].tail()`
 
-import matplotlib.dates as mdates
+##### Plotting future predictions  
+`starting_date = dt.datetime(2018, 2, 8)`   
+`starting_date1 = mdates.date2num(starting_date)`   
+`trend_date = dt.datetime(2017,12,4)`   
+`trend_date_1 = mdates.date2num(trend_date)`
 
+`pointing_arrow = dt.datetime(2018, 2, 8)`   
+`pointing_arrow_1 = mdates.date2num(pointing_arrow)`
+
+`fig = model.plot(forecast)`   
+`ax1 = fig.add_subplot(111)`  
+`ax1.set_title("ebay Stock Price Forecast", fontsize=16)` 
+`ax1.set_xlabel("Date", fontsize=12)`   
+`ax1.set_ylabel("Close Price", fontsize=12)`
+
+`ax1.annotate('Forecast \n Initialization', xy=(pointing_arrow_1, 42), xytext=(starting_date1,44),`
+            `arrowprops=dict(facecolor='#d2691e', shrink=0.1))`
+
+`ax1.annotate('Upward Trend', xy=(trend_date_1, 37), xytext=(trend_date_1,34),`
+            `arrowprops=dict(facecolor='#39ff14', shrink=0.1),)`
+
+`ax1.axhline(y=38, color='b', linestyle='-')`   
+`plt.show()`
+
+`fig2 = model.plot_components(forecast)`   
+`plt.show()`
+
+Creating a figure that contains trends and future prices of ebay stock
 
 
 
