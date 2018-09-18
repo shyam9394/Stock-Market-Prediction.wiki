@@ -204,5 +204,39 @@ Creating a new dataset that contains only 'EBAY' stocks
 
 ![](https://lh3.googleusercontent.com/VV7ukepeZRD1ERdKyaL15YxOPsNYgzxApf4c9JDCa2Y7R2uZjay00zdLXz_FDODUFQdOo157iwZi0R9x6LYeYnivvBVNlFaMDuQRnjktd-_Q_cQ5dcfGDGQe0c4Mv36cvRMYvc0pPSGHh4CtuSSfg2yvEyfk5oawsf8yyjkm0_fTPyowaUuzoFpdsgpkMrRqiE1sx-JovftY6ELZweBWhIJFzPz4SZSxcDpsy_hwoeWLbrmHtHIvZvK9loIDSfp8PYXmlF5hKlt7fo_CPIrHbF7-0Ftjc5NK1o8cltc5VQy_F7NcAcybgh0VBe-uesX73OHJKXWgS43UbrbUbYgQOCM9cb8ABXCdz1b8Dk-AbngsnJkl7Nk4jNfkJ9Bx6rGTThK5HolSxHvyhWyKJ8yPugGIzDHYSYrnSkHlFpu49AhIyqI3agyj7bZjalrIvQOpBmcfZ_NQTqkHdUaLu1-hHJ1_olOW5w4NKVNH-M62vg55rPDLEt2tScU26gWXO94_1TYBEQiUWZuTfqMNfULTbPnqYKgD2qoS7IVDZ66DrtOuVuKgRbxrGNCGmGcONDyAaGCNyQdhLyzB8A7Re3sinF6nHHtQ5QxYqaeKQDukzTscpK8beH-ZKgp1mAt39Nk=w612-h241-no)
 
+Gives datatype of each column
 
+
+`delta_df = delta.copy()`   
+Copying delta dataframe to delta_df dataframe to avoid setting warning
+
+`delta_df.loc[:,'date'] = pd.to_datetime(delta_df.loc[:,'date'], format = '%Y/%m/%d')`   
+Converting datatype of date to datetime 64
+
+#### Plotting of delta airlines' stock price   
+##### First plot(Close)  
+`f, (ax1, ax2) = plt.subplots(1,2, figsize=(14,5))`  
+`ax1.plot(delta_df['date'],delta_df['close'])`  
+`ax1.set_xlabel('Date',fontsize = 12)`  
+`ax1.set_ylabel('Stock Price', fontsize=12)`  
+`ax1.set_title('Delta Airlines Close Price History')`
+
+
+##### Second subplot(High)  
+`ax1.plot(delta_df['date'],delta_df['high'],color='green')`  
+`ax1.set_xlabel('Date',fontsize=12)`  
+`ax1.set_ylabel('Stock Price',fontsize = 12)`  
+`ax1.set_title('Delta Airlines High Price History')`
+
+##### Third subplot(Low)  
+`ax1.plot(delta_df['date'],delta_df['low'],color='red')`  
+`ax1.set_xlabel('Date',fontsize=12)`  
+`ax1.set_ylabel('Stock Price',fontsize=12)`  
+`ax1.set_title('Delta Airlines Low Price History')`
+
+##### Fourth subplot(Volume)  
+`ax2.plot(delta_df['date'],delta_df['volume'], color='purple')`  
+`ax2.set_xlabel('Date',fontsize=12)`  
+`ax2.set_ylabel('Stock Price', fontsize = 12)`  
+`ax2.set_title('Delta Airlines Volume History')`
 
