@@ -48,7 +48,7 @@ The stock data was taken from Kaggle. The dataset contains stock prices of S&P c
 
 `stockdata.describe()`
 
-### Section 1: Predicting ebay's stocks
+### Section 1: Predicting ebay's stock price
 #### Cleaning data
 
 `ebay = stockdata.loc[stockdata["Name"]=="EBAY"]`    
@@ -74,26 +74,51 @@ Converting datatype of date to datetime 64
 `ax1.plot(ebay_df['date'],ebay_df['close'])`   
 `ax1.set_xlabel('Date',fontsize = 12)`   
 `ax1.set_ylabel('Stock Price', fontsize=12)`   
-`ax1.set_title('Ebay Close Price History')`
+`ax1.set_title('Ebay Close Price History')`   
+`ax1.legend()`
 
 ##### Second subplot(High)
 `ax1.plot(ebay_df['date'],ebay_df['high'],color='green')`  
 `ax1.set_xlabel('Date',fontsize=12)`   
 `ax1.set_ylabel('Stock Price',fontsize = 12)`   
-`ax1.set_title('ebay High Price History')`
+`ax1.set_title('ebay High Price History')`   
+`ax1.legend()`
 
 ##### Third subplot(Low)
-ax1.plot(ebay_df['date'],ebay_df['low'],color='red')
-ax1.set_xlabel('Date',fontsize=12)
-ax1.set_ylabel('Stock Price',fontsize=12)
-ax1.set_title('ebay Low Price History')
+`ax1.plot(ebay_df['date'],ebay_df['low'],color='red')`   
+`ax1.set_xlabel('Date',fontsize=12)`   
+`ax1.set_ylabel('Stock Price',fontsize=12)`   
+`ax1.set_title('ebay Low Price History')`   
+`ax1.legend()`
 
 ##### Fourth subplot(Volume)
-ax2.plot(ebay_df['date'],ebay_df['volume'], color='purple')
-ax2.set_xlabel('Date',fontsize=12)
-ax2.set_ylabel('Stock Price', fontsize = 12)
-ax2.set_title('ebay Volume History')
+`ax2.plot(ebay_df['date'],ebay_df['volume'], color='purple')`   
+`ax2.set_xlabel('Date',fontsize=12)`   
+`ax2.set_ylabel('Stock Price', fontsize = 12)`   
+`ax2.set_title('ebay Volume History')`   
+`ax2.legend()`
 
+
+Visualizing the close,low,high prices and volume of the present and past ebay stock.
+
+`ppt_df=ebay_df.drop(['open','high','low','volume','Name'], axis =1)`   
+Creating a new dataframe ppt_df by dropping unnecessary columns. This is the dataframe on which Prophet is used.
+
+`ppt_df.rename(columns={'close':'y' , 'date':'ds'}, inplace=True)`   
+Renaming columns to plot charts with ease.
+
+##### Using Prophet class from fbProphet library
+`model = Prophet()`   
+`model.fit(ppt_df)`
+Creating an object(model) and fitting it on the dataframe (ppt_df).
+
+`future_prices=model.make_future_dataframe(periods=365)`
+Creating 365 future dates in addition to the existing dates on the dateframe (ppt_df) using make_future_dataframe method.
+
+`forecast = model.predict(future_prices)`   
+`forecast[['ds','yhat','yhat_lower','yhat_upper']].tail()`
+
+import matplotlib.dates as mdates
 
 
 
