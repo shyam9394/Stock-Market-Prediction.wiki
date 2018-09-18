@@ -1,0 +1,4 @@
+# Stock Market Prediction
+
+## Introduction
+Stock market is a very important part of economy of a country. Stocks have been one of the crucial factors that decided the fate of various organization, ever since it was first in 1792. Many people invest on the stock market, so it is crucial for them to buy/sell right stocks at the right time.
