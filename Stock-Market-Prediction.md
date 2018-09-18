@@ -241,3 +241,157 @@ Converting datatype of date to datetime 64
 `ax2.set_ylabel('Stock Price', fontsize = 12)`  
 `ax2.set_title('Delta Airlines Volume History')`
 
+![](https://lh3.googleusercontent.com/3BYqOoZKGOEAdJTi_oTD-6gvDTkArHC8cXg-97XIVGn_AGiv7dk_f7PHu8aUt5c_GvDgn1wBS6yxmGgOxugfQf95dECWKMRFCbH5LIEUGRbyPmTMks_5-eY33FUiNDt0lfnDjk_fjT4i0DbIhhIISzyJzjaxAqrf_xa2mr_dHYiE1dXd-vExJNtlhe91mPswfBLaQUbYCdNHVm6DOkAl1d2PQpwUJVm83KGI9KKdSL9h3zWrPUZ3Dohmk6YBx9soZsnMMNcv7SEYSvuGbBPpTbiCkRrTOrO1PuD42FwB7HYWPlkFu5gjoa63mocd7xnQvvtCi1zTjdmF4IIcapVSiUauPpgQBLv_7a7G-dlGsj18XKVi7DJOdsVIdIYNhZIcAp61VoosZ8KzxaD9UGhXDlrLRpdOEnPrM_SHbCi0Km89q__Sx9ohLBmKM9y2JtB6I22CD5IGXeGmPkfBB_hCvA6WK74PHlYv77Ggdwu0FcOLO4qieFUO1sIR-iAop0TIsd8QvAwLSxL79YalUI8G3F-ltrhOal24qLajhkskTcmzYGX5o__S5AD692vlOlhPfgm5f6gbJ83qF6nm88f1AWj_xR-cuXykM_vL4i8osdFoj1n7YXrP99QCVmAm-WE=w1400-h498-no)
+
+Visualizing the close,low,high prices and volume of the present and past ebay stock.
+
+##### Using Prophet class from fbProphet library
+
+`ppt_df_d=delta_df.drop(['open','high','low','volume','Name'], axis =1)`   
+Creating a new dataframe ppt_df by dropping unnecessary columns. This is the dataframe on which Prophet is used.
+
+`ppt_df_d.rename(columns={'close':'y' , 'date':'ds'}, inplace=True)`   
+Renaming columns to plot charts with ease.
+
+`model_d = Prophet()`   
+`model_d.fit(ppt_df_d)`   
+Creating an object(model) and fitting it on the dataframe (ppt_df_d).
+
+`future_prices_d=model.make_future_dataframe(periods=365)`   
+Creating 365 future dates in addition to the existing dates on the dateframe (ppt_df_d) using make_future_dataframe method.
+
+`forecast_d = model.predict(future_prices_d)`    
+ Creating a dataframe that contains the predicted prices.
+
+`forecast_d[['ds','yhat','yhat_lower','yhat_upper']].tail()`
+
+##### Plotting future predictions 
+ 
+`starting_date_d = dt.datetime(2018, 2, 8)`  
+`starting_date_d1 = mdates.date2num(starting_date_d)`  
+`trend_date_d = dt.datetime(2017,10,11)`  
+`trend_date_d1 = mdates.date2num(trend_date_d)`
+
+`pointing_arrow_d = dt.datetime(2018, 2, 8)`  
+`pointing_arrow_d1 = mdates.date2num(pointing_arrow_d)`
+
+`fig_d = model_d.plot(forecast_d)`  
+`ax1 = fig_d.add_subplot(111)`  
+`ax1.set_title("ebay Stock Price Forecast", fontsize=16)`  
+`ax1.set_xlabel("Date", fontsize=12)`  
+`ax1.set_ylabel("Close Price", fontsize=12)`
+
+`ax1.annotate('Forecast \n Initialization', xy=(pointing_arrow_d1, 57), xytext=(starting_date_d1,59),`
+            `arrowprops=dict(facecolor='#d2691e', shrink=0.1),)`
+
+`ax1.annotate('Upward Trend', xy=(trend_date_d1, 49), xytext=(trend_date_d1,44),`
+            `arrowprops=dict(facecolor='#39ff14', shrink=0.1),)`
+
+`ax1.axhline(y=50, color='b', linestyle='-')`
+`plt.show()`
+
+![](https://lh3.googleusercontent.com/m7bnNc2qwI2XcPpnuPPL7ltHD2gXMoHhjSum2XB5IVoZQV2d4UdsAugrtg_ihOpddo1aXTSnz1VUZNnqohGhHIeGUmER4AY47gGeENrqWBSfE-Hs1I7DvCKrZtgC_jP1Q1gH1lLthMj4Vm8WMUa8fXFW8PX_EcAjNZKgVJrM9xjw7ZIFcaM2RCbsUDy99lDyg54WokDGf3UiSFCc-UYV26kDOQSGXy_rOH6sKdrJRgeviSGJzvN1nero5XDTDQkOhzwIFPTb6CR-VCJl7npEpu4RoB4gDF7FTv06sjlfY0SHmiDfACoZ7e61SWz4Ls03Cr8nEUubfA48khBnm_TmdvUw3RCpocZcUFwsc4bCgWkpvot2liE9T93-D0bu2POBp1GzFJJmhdzLt9WcgFozogL6q5RhE0gm8DBVEhK6z1nuSdHtISmKZs-ERKAlACCuLozHkt9h1WKDxrR6JTgRdUWkyxiTucq1-nbrgvGx35qmFzTbYmNYjZojk_P9Xoz6UZPWZdQ-UDtxSCVbOESRkxsAMq8eS1YhnnJGTwAhuQIMBS1zQePMDfArI9L8QiYlrWEU6q18H2WGt7nhENuZZJocc2gF2IEhAJPNCPTXgAbsgAa5HNokZ6JkRNZxyXU=w1000-h598-no)
+
+`fig2 = model_d.plot_components(forecast_d)`  
+`plt.show()`
+
+![](https://lh3.googleusercontent.com/9c7q5uz4sw5Z_0fYJImJK6rzU7U2hnRDUAUrLwBzuM9nwjw_plFMdzxJEw1NlddBiSE4UL9mYq3WxzCE6zTBLYZF_rETvvnkgGmFuJSIcooUyU9u2jG_w9hHfagHpspJsM9gJkWKnC6RqdosPSv7gI-D-XDEA171PgyYszHvTDoxNg-OiMPUMVbd0Fvi2tfmXR2BqiK9IL-eLzE5k58-Vilq8bg849aM0ONaCBLLOOEbJY4eXvFXiy2GNJzJqAMIWCUcCNUUC6zGzNJ6E8Vmrg-IFGvWta965q8E8VtsuzvE5ebcAvuvZEwRxTAM7A8FMW5S9N-A08tyWTy8F6Br5Jvps9TKCGHna9XlxtkTwRCtsEqkTzZMMqnEQkSbsUe2OB7GQ7b_HxkFv_vk6LMTC3A0s2hoWi3CqEKyorA6zbdO6AHRQYLX_gkWmoTnzCL0YEcT0kuVNhx3Ki3ZlVusO09An5gsHP-F2St6S5dvPWvL8NKzuwyhDKEtqahM_TeLx03gysZU5j-zLhEHXPxwo5k4FFkMcIwkBMl41e79rBBoN9FSjPPKaJTZ-qI-xSfIQi7k76FnjtgpZV10yQRYxPgg6snAoIXsf4lz4zb-DCI3U0HepBR8l3oeM7qHIQE=w891-h889-no)
+
+`forecast_monthly = forecast_d.resample('M', on='ds').mean()`  
+`forecast_monthly = forecast_monthly.reset_index() `
+Changing date from daily frequency to monthly frequency.
+ 
+`forecast_monthly["month_int"] = forecast_monthly['ds'].dt.month`  
+`forecast_monthly["year"] = forecast_monthly['ds'].dt.year`  
+Extracting month and year and putting it in the same column.
+
+`forecast_monthly["month"] = np.nan` 
+`lst = [forecast_monthly]`
+
+
+`for column in lst:`
+   `column.loc[column["month_int"] == 1, "month"] = "January"`
+   `column.loc[column["month_int"] == 2, "month"] = "February"`  
+   `column.loc[column["month_int"] == 3, "month"] = "March"`  
+   `column.loc[column["month_int"] == 4, "month"] = "April"`  
+   `column.loc[column["month_int"] == 5, "month"] = "May"`  
+   `column.loc[column["month_int"] == 6, "month"] = "June"`  
+   `column.loc[column["month_int"] == 7, "month"] = "July"`  
+   `column.loc[column["month_int"] == 8, "month"] = "August`"  
+   `column.loc[column["month_int"] == 9, "month"] = "September"`  
+   `column.loc[column["month_int"] == 10, "month"] = "October"` 
+   `column.loc[column["month_int"] == 11, "month"] = "November"`  
+   `column.loc[column["month_int"] == 12, "month"] = "December"`
+    
+    
+`forecast_monthly['season'] = np.nan`  
+`lst2 = [forecast_monthly]`
+
+for column in lst2:
+    column.loc[(column['month_int'] > 2) & (column['month_int'] <= 5), 'Season'] = 'Spring'
+    column.loc[(column['month_int'] > 5) & (column['month_int'] <= 8), 'Season'] = 'Summer'
+    column.loc[(column['month_int'] > 8) & (column['month_int'] <= 11), 'Season'] = 'Autumn'
+    column.loc[column['month_int'] <= 2, 'Season'] = 'Winter'
+    column.loc[column['month_int'] == 12, 'Season'] = 'Winter'
+    
+    
+
+    
+
+#### Creating Seasonality Columns (Barplots that describe the average trend per Season for each year)
+##### Create different axes by Year
+df_2013 = forecast_monthly.loc[(forecast_monthly["year"] == 2013)]
+df_2014 = forecast_monthly.loc[(forecast_monthly["year"] == 2014)]
+df_2015 = forecast_monthly.loc[(forecast_monthly["year"] == 2015)]
+df_2016 = forecast_monthly.loc[(forecast_monthly["year"] == 2016)]
+df_2017 = forecast_monthly.loc[(forecast_monthly["year"] == 2017)]
+df_2018 = forecast_monthly.loc[(forecast_monthly["year"] == 2018)]
+
+
+f, ((ax1, ax2, ax3), (ax4, ax5, ax6)) = plt.subplots(2, 3, figsize=(16,12))
+
+
+##### Year 2013
+sb.pointplot(x="Season", y="trend",
+                    data=df_2013, ax=ax1, color="g")
+
+##### Year 2014
+sb.pointplot(x="Season", y="trend",
+                    data=df_2014, ax=ax2, color="r")
+
+##### Year 2015
+sb.pointplot(x="Season", y="trend",
+                    data=df_2015, ax=ax3, color="r")
+
+
+##### Year 2016
+sb.pointplot(x="Season", y="trend",
+                    data=df_2016, ax=ax4, color="g")
+
+##### Year 2017
+sb.pointplot(x="Season", y="trend",
+                    data=df_2017, ax=ax5, color="g")
+
+##### Year 2018
+sb.pointplot(x="Season", y="trend",
+                    data=df_2018, ax=ax6, color="g")
+
+ax1.set_title("Year 2013")
+ax2.set_title("Year 2014")
+ax3.set_title("Year 2015")
+ax4.set_title("Year 2016")
+ax5.set_title("Year 2017")
+ax6.set_title("Year 2018")
+
+#### Oil dips
+##### September 2014 and June 2015
+ax2.annotate('First Major \n Oil Price \n Decline \n(Starts Here)', xy=(3, 44), xytext=(2.8,38.5),
+            arrowprops=dict(facecolor='#FE2E2E', shrink=0.1),
+            )
+
+
+ax3.annotate('Second \n Major \n Oil Price \n Decline \n(Starts Here)', xy=(1, 46.8), xytext=(1,44),
+            arrowprops=dict(facecolor='#FE2E2E', shrink=0.1),
+            )
+
+
