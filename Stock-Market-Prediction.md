@@ -15,7 +15,8 @@ Seaborn is a Python data visualization library based on matplotlib.It provides a
 ### Importing libraries
 
 `import numpy as np`   An essential library used for scientific computation
-import matplotlib.pyplot as plt
+
+`import matplotlib.pyplot as plt`
 import pandas as pd
 import datetime as dt
 import seaborn as sb
