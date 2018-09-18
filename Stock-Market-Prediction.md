@@ -6,4 +6,20 @@ Stock market is a very important part of economy of a country. Stocks have been 
 Predicting stock prices using machine learning is an amazing option if people are unsure with choosing stocks. Prophet, an essential Facebook library is straight for approach predict future values of an element.
 
 ## Prophet
-Facebook's research team came with an easy implementation of forecasting using a powerful library called Prophet. The prophet blog states that an analyst rarely produces accurate forecasting data. This is one of the reasons why Facebook came up with an easier approach to solve complex problems that forecasts results.
+Facebook's research team came with an easy implementation of forecasting using a powerful library called Prophet. The prophet blog states that an analyst rarely produces accurate forecasting data. This is one of the reasons why Facebook came up with an easier approach to solve complex problems that forecasts results. Prophet's team main goal is to to make it easier for experts and non-experts to make high quality forecasts that keep up with demand.
+
+##Seaborn
+Seaborn is a Python data visualization library based on matplotlib.It provides a high-level interface for drawing attractive and informative statistical graphics.
+
+## Implementation
+### Importing libraries
+
+`import numpy as np`   An essential library used for scientific computation
+import matplotlib.pyplot as plt
+import pandas as pd
+import datetime as dt
+import seaborn as sb
+from fbprophet import Prophet
+
+
+import warnings
