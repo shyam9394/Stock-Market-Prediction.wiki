@@ -1,4 +1,5 @@
 # Stock Market Prediction
+![](http://www.vir.com.vn/stores/news_dataimages/hung/012018/07/18/vns_ckvn2017.jpg)
 
 ## Introduction
 Stock market is a very important part of economy of a country. Stocks have been one of the crucial factors that decided the fate of various organizations, ever since it was first in 1792. Many people invest on the stock market, so it is critical for them to buy/sell right stocks at the right time. 
@@ -44,6 +45,9 @@ This library is used to handle various warning.
 
 ### Importing the dataset
 `stockdata = pd.read_csv('Stockprices.csv')`    
+
+![](https://lh3.googleusercontent.com/uPVOq-ownJyCwv1xi8Bu7I-oEyOtP06bacTOttwbHzR1dzH8nTTopU21h8ZYZMJBCJePlI03jOMCHvILdf7zun24snSEdBRGd__hrIfEzHVEmoiefZb5nWVUdfHjnGsBBNc2X0S2DcO-QsdX-ekZ8NrAQOc2tkOWdB8Vz6GFKS3t6ATzUpt7uaD5JRqP8W6vfBNxZW9rs-JjRTSepbzhaMkzYbO89KulpS9w5VaHJhrJP6g2LA9kqV8wBRxYeW-9tBrFetjeKi9u-auSRrlQXKu92VFUWseUlW4dRow9GpO1IHLbm4nJMHboYwq-eDmxFFiptKUhyR5mdPv1Jr6a7ugwGglyprO_HNaA7uDNsumQKtWUlFoiyo3-z63npNHOazgso6zz76AfK-CQgVrd45rVuZ8VNDZnPGb7b-tijckSJxI2bPYUHoPt-X3Z-PB-yZemOv3pYa8T5K3YxLyvTyRME8oo2gHPc-iCg9xdzdU6wcavp9a08JLauXupiRhIEvnIOFA0TTDZM40XOcfyqnJWqJBazaSWJoZff-yCycrnZxGSAQYCo1AXJirdZcgXKUYX5RxGlmtCmdCGcoRcaCS3cZDVE8T6YRolROYgCgccr8Vsp-bHBa28EGzRTM8=w586-h463-no)   
+
 The stock data was taken from Kaggle. The dataset contains stock prices of S&P companies between 2014 and 2018. 
 
 `stockdata.head()`
@@ -51,12 +55,19 @@ The stock data was taken from Kaggle. The dataset contains stock prices of S&P c
 `stockdata.describe()`
 
 ### Section 1: Predicting ebay's stock price
+![](https://i1.wp.com/mustbuyoffer.com/wp-content/uploads/2017/09/ebay3.jpg?fit=384%2C288&ssl=1)
+
 #### Cleaning data
 
 `ebay = stockdata.loc[stockdata["Name"]=="EBAY"]`    
+![](https://lh3.googleusercontent.com/wbJPfTDbSxrMwDHyIHPe7urKqW9Df-Ekxo2cKfxgRk0WDzTAKdtAvJQ6UPyoZaPtxd7fvUvMGgGwjAREsA5D9RJxxJrVKaz1jy258cwZtI5lD27_KYupJQbAOyakkfGvwbH86jjU_h-S9mXfnaWkIRRXIOn9K5CqeASava-z8LQze7dyYwrqgeYx-CdYrURXBxqtY_U1jMOsYukibn7sx5Gs_XsV6nQ5h_JcetaxtVQ4KKqLJr5cZJTIBi85nMg8tpDlOQQ9Jr6whFljbAKDGpPsmkxDjas2SFUusSwX8Qhb-HWZCaDGTckbzn8z6vzKlKrRUI5eCiTxOlhDR93Xx3aMPBuZ077d-Gx5uzrbN8R9OTLu4wGzu4UdjamkK7mlOkhPdSEIgTgElx9GHSZBlfSLUI9GDFAGhp3K0o0iVKxQww91s2UsAfyy-JdhtVwtJ3EE_NTvTBGEd1wNb9dbZxw5rbkqz64LYmFbzH8ntV5d6Jot2g2MYVWDkDrN6HUzDogPg-C26u-uMjaCoBngBZLuh-DpdCcVoK5E82-Q2WoYrwXHpKX_4TAmQfMdhtHe_9xQVoPp3wOUNJW0tNG_5xdanbxnltJFTg1hKvE1KrP6i9khm9MQouVOjeE9rRI=w588-h459-no)
+
 Creating a new dataset that contains only 'EBAY' stocks
 
-`ebay.info()`   
+`ebay.info()` 
+  
+![](https://lh3.googleusercontent.com/T4sajOiO2d4QNDdxdzyn2gBEZsUzcIc0tQ8DrytVZTy4lGGCNUfMYbLGF9KIX4FNlqO3fk0CRvgHN4MlXN7aVRmLVmXqs7dRcVl_01chj4ENV_L6a9m_EpyFZh7pbwHKsMZ2V_2l2cIeHX92uXDl1gPXPeApVsFbvvTSylW4HXjxLja8cD90qqLrz3pADv9NVNYltFHJddNb27e1ReCv9_LyNVHwRgdbLgPHZ0Dao0avJztLolqGNXQp6F-Ermu2iG1CAaNf7NyXQpbaKup6QqE_vQcRs7XrJo2HViWxKZSENnCMbTeb2UcJi9EY3XXf3V1knwjlCZAdO9BBJTiZYf8Ae8y9V-kTttaXFPazpCEBOXcCjxjGGSs8el1RVWAYacAoV90bKFsLrqrrch2Z0mbeqbf3Mg6UCIbMntYAiuBAv6xogWbMyH0WvPYLKOj0MyuTcSwRmLHRBIaYFh_s2mpv1Nb-jx6D3TTF59KEOkfnG4PsK2WIwAlMh8RoTJSQqvedAaJLzq_CvcGJIK4roLrEx56ORhzsvRvEhq9miJ9QSrau2hkDssGkLjTli0MtnOTLX6sWdQNqVqNZGIEgq2xsRplCeaLzmFqaj3vdSUwClMNHUz_1X112WxvMifo=w522-h220-no)   
+
 Gives datatype of each column
 
 `ebay.head()`
@@ -68,6 +79,8 @@ Copying ebay dataframe to ebay_df dataframe to avoid setting warning
 Converting datatype of date to datetime 64
 
 `ebay_df.info()`
+
+![](https://lh3.googleusercontent.com/ipdrmd3Ohz6GBvSG-BPPh-np_BHFJ5MEXW9xQKQJJDI1jObo2wSJUKxj0YI7ZK3pKHvEb-j4NU5fjk5iiFR1c4jqz0-pUqDDVmaryEeg_AWVPPpGc53lv9ZRVR4ChWfqZ7q5QMXr7ZNIypWIl1lu4GQ4u6oEOT2vwHFbIKsakql7D525GxHi6DMYw58rZUI49SCGmdZcsRvdlnGjj2DM3xF-9Frb9xzwenT2_ma9caJOEO-Aa5kvNv3D4J5b-LX5jueqDi7fIKkJnLElYhgfBlUcq1UK-Gi9sd9YzHqltDfJsxvRglv343XcO8a4rGaTXlu1IOk5iQv-QISFiAdnhgp6vaqpnU01dkYIM80HI9cVEmepe5g640A28KHsDN4OdfnU5rHQmGUBswwiZ__DSlm8LrDTuMxWurCJ9noI7VPIgGndlgDJa4wulbI_VzIQOdmgkKxfU2i8fXuF9Chf33f062PmuOSlytCczYwTGkM8pdQiWYOwGYIYkX-w1L6u-w4hxfm-O10IXcLXAxjMkyi40hDgyru0TmXb8uyQTtDVS0Tsyxm24fevPI-p09lC_zKK0A4pg-g2aS_4mDXXr9tlIeUx94KYFEMN4JjTeGfjtWPPCtijy9wzVi_dq1o=w505-h241-no)
 
 #### Plotting of ebay stock price 
 
@@ -100,8 +113,10 @@ Converting datatype of date to datetime 64
 `ax2.set_title('ebay Volume History')`   
 `ax2.legend()`
 
-
+![](https://lh3.googleusercontent.com/UCR0Oy8W2TFz4zjNRQmkmHzgc2pQXV2Wgy2fiIRRMJomSZ04e1L3RuVDzjNEC53tA7BvqfFrVpNM3UIMf3wNv4wguJnZj99bbSvIL_UfGRU7q3I7IL2ImSgh1g2Xr_acAMEnZFOxGtrv0Qu4vz6QnoNyxtLUD25Dhey4MuiKVZs4tCum_WUcFV253LR5Jz6NE8T0oJChh9QVLl7HuEFClN5Ynz2V-EDON_ZcopkYvt-muHUjmSpnI2Yzj0OYdx5GH-26wa41mD9pRRQttbAtYAJBW9vCp64oR9bYJduPnHGxvcw9GHuwV_QFfEBO5CvjTR-8i909VMjxgFYtBYyepBcXGcz1YZn-Zr_MiQFBdl0UJcE6qmO-7b6DkRrfVGL3p0gjzXzrFOeIMuwp5x0LhHQa6dbF536BA69tskLoPV464k0Y0cnaLmQv_yjW501g0QpCS08ZnmY-doqWfKx5pR5GUhSDRiI4UL1bF8MSjv2y_Xytdr7C9lNBtLc8X6OY_dKieU5TYKOBoxKQtRE5FTeUhzGkVmG_UOrwksoETbB7Gz-2pmUY5xEJIO8dCr-UtllQmCb-EguAvg--YmiUyhXSRXApPcRaaxnjhVzAVkGRUtDMMn9HWSgKWt7H04I=w1400-h498-no)
 Visualizing the close,low,high prices and volume of the present and past ebay stock.
+
+##### Using Prophet class from fbProphet library
 
 `ppt_df=ebay_df.drop(['open','high','low','volume','Name'], axis =1)`   
 Creating a new dataframe ppt_df by dropping unnecessary columns. This is the dataframe on which Prophet is used.
@@ -109,7 +124,6 @@ Creating a new dataframe ppt_df by dropping unnecessary columns. This is the dat
 `ppt_df.rename(columns={'close':'y' , 'date':'ds'}, inplace=True)`   
 Renaming columns to plot charts with ease.
 
-##### Using Prophet class from fbProphet library
 `model = Prophet()`   
 `model.fit(ppt_df)`   
 Creating an object(model) and fitting it on the dataframe (ppt_df).
@@ -150,6 +164,13 @@ Creating 365 future dates in addition to the existing dates on the dateframe (pp
 `plt.show()`
 
 Creating a figure that contains trends and future prices of ebay stock
+
+#### ebay-Paypal split 
+
+![](https://lh3.googleusercontent.com/MUScyW0AgfGYEnnmtSPplD0TaOSnUxeUf6hyPMjEcs-9TENLeCbyPMGzVJX0mMaeKkvM1bkvOO05suZT9bk4Njc8hd7gxSKQvMjUZYAi5j4Rc38_8m__8asJowvJ-ELX1inttghBf_82zx5tipnNrs6fMLBu5JXU8G5MbdZmDvT_-C2gGh1MNVxuJpPbTZqa3U5VYmAcpPh_TVh78qy73R5RWHbQKgXhttW5Mt3H_x7DWLTbkAo-K1FRu7VS0NvKpRjp4VX_oLcUsiyVRdc3yuWOGshjOOLOeCPujaWvUNgVQK5M6o91Kx7h4-ZNKzMzGGiVYYvApwL3xY0JwpWMT8aCErm5GvHl9xh0uKp1hsnMyT7Lk-REG33gB05zkV8ZUQqOp1gaJS5QwzdRv7OrjZvidy80aoZPocXkBBj9v8EsaTJPPJ3IAKBLqwN7NV6mA2asURhXX2qKzPDfQXNiRKhwlqxt9KNDKa0OyQGn8YqJ4qPEtM_A7JcNzkAqQlkGEjSmVitloD_6C29w-US9f_ZLQpQiCfLMuris38MsdMh6y9kqny6cIKfxjnvz3KVcIIL9Ur3re4NqwxGcuT4DzYGsW2ytdKEsV1f0OWlhPZ86X9F9iC2mEXKjRppA0Gs=w601-h472-no)
+
+Paypal was split from its parent company ebay on July 17, 2015, that led to a huge drop in stock price.
+
 
 
 
