@@ -163,7 +163,13 @@ Creating 365 future dates in addition to the existing dates on the dateframe (pp
 `fig2 = model.plot_components(forecast)`   
 `plt.show()`
 
-Creating a figure that contains trends and future prices of ebay stock
+![](https://lh3.googleusercontent.com/giye53--j_u8aofMK1VsvrSuGD31lETmomyvvClJrB-v9a7zOEzH_4NFcbmODFmE-SJwJVvR-8j_NgdJ4oP_sz-2CN_6DSQTpvK-XVU_O168BUwnq-h_c2oPyBHbm2AyKt0JrG8eApaRi_o2jqrUuvLIwgmP8M5FGJDnDRelEPatF3qsWVjPCZsrzE7i5dhUA7XAJVR2XstiorO3WHWdqppkwCpwKfGq4q4lvu-Jup7P6mrFayYbEOZjglcLVVhntWOBOEpW7K8GaJyEJE-S7SCPy-zIsoG982NzyDackypaBp9Q5pd-Seg4gmq0YRkfNVU5g6-rSmTObddQBKjd1S_TGqhster0vkMj3dfYnKsLhaE0HpDzdpnTO8HH4dz3cUXOjEVxlWF4zL9tc-YXzvld7dS96iX7C6tW3ucXOx3ANjMrA-Zect4t-roFjvzE_B36crwSm95WwG2EUCeAq34fGOZQ-YYv95e8EjnnqudM_WuVmE3m5_t3VNeSKaY-pww2hhNkqL6z6xbT_nOHK0Nbu738zhSJlo-ISnuedRofsNjkWFShLBBZdnaRpqAxugYIfm4Dr8F7EhuoPmj5R6kgBfQ3HmCUaqydMaqnfolwN_91K3tw6yMsHUQBcok=w1000-h598-no)  
+
+Figure that contains trends and future prices of ebay stock
+
+![](https://lh3.googleusercontent.com/eJN7n9Vgz9-ZgASYeqcykVDCe6vyuV-5JbWg2KKLF1dobThu-iLWoYKuudbeJgvH_AdDmW6bvUSIzIfe2p-ETQzg78-L0o6HqUnu9wKpJf66rOI9FtKaL5p-NDh8X-eyzuTUQvANLCyWJ9g-iC3SQ8LO3TmzIgiVDP-Sovbov0eaIKnpiyzO-jY9GQhT5GdVdJIW4GBBvhg33AbgXiv_cxRuVzYd8vJBBWZY7G5L8YGkBCidW8sKog2taMXgDFxjCedkxlEwL750Bsdg1pPnBKPdrrUWrbm6TlOutAL3jPSCjgjYHsMb8NlDWn6wbYM-MpoD4S91ZWbl4T8Zd1J-LENqBeQ5B_MlII7Dc_HcPGLjieZuLQ_6yYHAZzCyUFq9Q9z8C7_Y84KwiZKkkz3PLP3HNGSwVUa6q5XgxdpNMduoYNcaNwxfVsiaBxTSVjHU9TxP1PnN2K89h-PeWykhyXXXlXbXHJidLlsANX_zcHAQVMS2LNcsy4HFnUOu4kHElglcFS7nFB0v-l3Zl5nvfwjrRmd2MJyy0VrCdHPEc_UCQvdx6Sdp_h7lwzGEOcDpXzuwoiPM08usywPkVfurvtzLMt6CB0gjjY2OqwKgEIYcBlCWiisa40ikORNoC_Q=w891-h889-no)
+
+Yearly, monthly and weekly trends.
 
 #### ebay-Paypal split 
 
@@ -172,5 +178,10 @@ Creating a figure that contains trends and future prices of ebay stock
 Paypal was split from its parent company ebay on July 17, 2015, that led to a huge drop in stock price.
 
 
+
+
+### Section 2: Predicting Delta airlines' stock prices
+
+![](https://www.delta.com/content/dam/delta-www/responsive/logos/delta-logos/delta_logo_151.jpg)
 
 
