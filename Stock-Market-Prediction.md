@@ -14,13 +14,23 @@ Seaborn is a Python data visualization library based on matplotlib.It provides a
 ## Implementation
 ### Importing libraries
 
-`import numpy as np`   An essential library used for scientific computation
+`import numpy as np`  
+ An essential library used for scientific computation.
 
 `import matplotlib.pyplot as plt`
-import pandas as pd
-import datetime as dt
-import seaborn as sb
-from fbprophet import Prophet
+Used for creating charts.
+
+`import pandas as pd`
+This library handles files.
+
+`import datetime as dt`
+The datetime library contains classes for manipulating date and time in simple and complex ways.
+
+`import seaborn as sb`
+Seaborn is a library based on matplotlib. It helps creating complex yet beautiful illustrations.
+
+`from fbprophet import Prophet`
+The fbprophet is a library used for predicting future values
 
 
 import warnings
