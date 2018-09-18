@@ -182,6 +182,27 @@ Paypal was split from its parent company ebay on July 17, 2015, that led to a hu
 
 ### Section 2: Predicting Delta airlines' stock prices
 
-![](https://www.delta.com/content/dam/delta-www/responsive/logos/delta-logos/delta_logo_151.jpg)
+![](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLDBIqGl7XVET25PvENv3sC0c2FuFS-riIDGbB5B5lcL4T2aqb)
+
+#### Cleaning data
+
+`delta = stockdata.loc[stockdata["Name"]=="DAL"]`
+
+![](https://lh3.googleusercontent.com/Jm9ULP0cZHNSr-1tSLCX9qEgH87s2IGQ9WaOoF0m-0FnxAm52mxc565-8gMy56nR2lJ1QHt01Qh1R4-s6m2n9EQ1cSqMOVJByrofW7W6rOKnjeixiuuEYjab4yvl4h3k63iCY-YaKZsIKvV2R2SXSK6i596t5GWGkR77VPfgGwtoctPVjYBsbNi8yh7iQxhES09pURF27Dh0YvI0k2e5_atqjv5rLHRmG9dyrM1dazQda-YycB6RoISM6PT7jJf5XEBKw8Pi3A-YL5t954pSraYx9AgX6PmDvegKKJry95w8I0XwNDjq5mqTegiO6XeT_xYn7lbvKXTjdInPvlKHmRkJyTwofy2kBEk0fS4hiD-7NdVEoE15oKUt8jiHGaWN4EaMzkpeNvyga7al2RgPp6ZvPJMd3Si82JysqEbIu2QyL0tm0qJaOCszBnIhS8s_vYjuuqXadG6Y2hGFScq0L_dPHz_aQUqcnYbBVsbytwf1EfGr08TJPl0bO5yeEzMqXY2la8qwVQAJPlkdu_4uR6a_6_D8_HqsdIC2_sI_fi121B5xkyt9Lt1Ppqy-uWwy15J4LmDJDl3iVGidViW_br3VwFbaJJhnFXjEaHpnkYLPXOnwp91EDbWMwHp0LNY=w586-h459-no)
+
+Creating a new dataset that contains only 'EBAY' stocks
+`delta.info()`   
+
+![](https://lh3.googleusercontent.com/Qj-bn2cs9TdGwWoSaiJWB-d7sr-nvGb-2m_wYsNi6L1B5Mspwqig96lNSDE-uKTOH5pMfI4vuOBUzyPr8Gz9JVb12RkH8-HqkrF0sJHhIvPu_pIiVgzrJuAenOmbQSNNlpD8gr7Nf012umMVZd3CyMdu7rjfePw-C9V5uSzJBAy8ehqGxh41HRWjTaVi6fybOXDy40D_tfHvb7K0LTSx-OtNJ9Px4eviX_YJ8GskZeb_OkwM_CAi8ZxMPtNse-G-i6rnWOkjepcgCs3pD9Cjx6iQqd1lzzMHvUFfrStyUXAUbET5EA72XmWs_lMytj7ICG9UjWQMB-66R6kurqIRq4zRcmrJ6cwbGT9Elvi-NsVvM9tPho51SBvXy4k6fWZ0eo0HUidxksSLjrh9FuLz1qUPsZ2tr6c4EvY6b4cyQV4kmujP5p6sMytWuGNX-g70tPGpJRYN1PKWZ4O7wu07brEf4yi1MqhqniHsp5Olon8Mr8Lvv81zkqRVLf6EcwPUvj0ekglucXTrc-HQRCXera1bnepVPjMUyM0xC4kmrCAw4ObTKYW7n3xlkYZ6Fm_AQgcd5_JVv6DBl63B6EBYWaFl_FSycguE6zIOOicjJK3TUE2OH2DzjH4p0KFfu4M=w486-h253-no)
+
+`delta.head()`
+
+`delta_df = delta.copy()`
+
+`delta_df.loc[:,'date'] = pd.to_datetime(delta_df.loc[:,'date'], format = '%Y/%m/%d')`   
+`delta_df.info()`
+
+![](https://lh3.googleusercontent.com/VV7ukepeZRD1ERdKyaL15YxOPsNYgzxApf4c9JDCa2Y7R2uZjay00zdLXz_FDODUFQdOo157iwZi0R9x6LYeYnivvBVNlFaMDuQRnjktd-_Q_cQ5dcfGDGQe0c4Mv36cvRMYvc0pPSGHh4CtuSSfg2yvEyfk5oawsf8yyjkm0_fTPyowaUuzoFpdsgpkMrRqiE1sx-JovftY6ELZweBWhIJFzPz4SZSxcDpsy_hwoeWLbrmHtHIvZvK9loIDSfp8PYXmlF5hKlt7fo_CPIrHbF7-0Ftjc5NK1o8cltc5VQy_F7NcAcybgh0VBe-uesX73OHJKXWgS43UbrbUbYgQOCM9cb8ABXCdz1b8Dk-AbngsnJkl7Nk4jNfkJ9Bx6rGTThK5HolSxHvyhWyKJ8yPugGIzDHYSYrnSkHlFpu49AhIyqI3agyj7bZjalrIvQOpBmcfZ_NQTqkHdUaLu1-hHJ1_olOW5w4NKVNH-M62vg55rPDLEt2tScU26gWXO94_1TYBEQiUWZuTfqMNfULTbPnqYKgD2qoS7IVDZ66DrtOuVuKgRbxrGNCGmGcONDyAaGCNyQdhLyzB8A7Re3sinF6nHHtQ5QxYqaeKQDukzTscpK8beH-ZKgp1mAt39Nk=w612-h241-no)
+
 
 
