@@ -194,7 +194,7 @@ Paypal was split from its parent company ebay on July 17, 2015, that led to a hu
 Creating a new dataset that contains only 'DAL' stocks
 `delta.info()`   
 
-![](https://lh3.googleusercontent.com/Qj-bn2cs9TdGwWoSaiJWB-d7sr-nvGb-2m_wYsNi6L1B5Mspwqig96lNSDE-uKTOH5pMfI4vuOBUzyPr8Gz9JVb12RkH8-HqkrF0sJHhIvPu_pIiVgzrJuAenOmbQSNNlpD8gr7Nf012umMVZd3CyMdu7rjfePw-C9V5uSzJBAy8ehqGxh41HRWjTaVi6fybOXDy40D_tfHvb7K0LTSx-OtNJ9Px4eviX_YJ8GskZeb_OkwM_CAi8ZxMPtNse-G-i6rnWOkjepcgCs3pD9Cjx6iQqd1lzzMHvUFfrStyUXAUbET5EA72XmWs_lMytj7ICG9UjWQMB-66R6kurqIRq4zRcmrJ6cwbGT9Elvi-NsVvM9tPho51SBvXy4k6fWZ0eo0HUidxksSLjrh9FuLz1qUPsZ2tr6c4EvY6b4cyQV4kmujP5p6sMytWuGNX-g70tPGpJRYN1PKWZ4O7wu07brEf4yi1MqhqniHsp5Olon8Mr8Lvv81zkqRVLf6EcwPUvj0ekglucXTrc-HQRCXera1bnepVPjMUyM0xC4kmrCAw4ObTKYW7n3xlkYZ6Fm_AQgcd5_JVv6DBl63B6EBYWaFl_FSycguE6zIOOicjJK3TUE2OH2DzjH4p0KFfu4M=w486-h253-no)
+![](https://github.com/shyam9394/Stock-Market-Prediction/blob/master/Stock%20images/del-1.jpg?raw=true)
 
 `delta.head()`
 
@@ -203,7 +203,7 @@ Creating a new dataset that contains only 'DAL' stocks
 `delta_df.loc[:,'date'] = pd.to_datetime(delta_df.loc[:,'date'], format = '%Y/%m/%d')`   
 `delta_df.info()`
 
-![](https://lh3.googleusercontent.com/VV7ukepeZRD1ERdKyaL15YxOPsNYgzxApf4c9JDCa2Y7R2uZjay00zdLXz_FDODUFQdOo157iwZi0R9x6LYeYnivvBVNlFaMDuQRnjktd-_Q_cQ5dcfGDGQe0c4Mv36cvRMYvc0pPSGHh4CtuSSfg2yvEyfk5oawsf8yyjkm0_fTPyowaUuzoFpdsgpkMrRqiE1sx-JovftY6ELZweBWhIJFzPz4SZSxcDpsy_hwoeWLbrmHtHIvZvK9loIDSfp8PYXmlF5hKlt7fo_CPIrHbF7-0Ftjc5NK1o8cltc5VQy_F7NcAcybgh0VBe-uesX73OHJKXWgS43UbrbUbYgQOCM9cb8ABXCdz1b8Dk-AbngsnJkl7Nk4jNfkJ9Bx6rGTThK5HolSxHvyhWyKJ8yPugGIzDHYSYrnSkHlFpu49AhIyqI3agyj7bZjalrIvQOpBmcfZ_NQTqkHdUaLu1-hHJ1_olOW5w4NKVNH-M62vg55rPDLEt2tScU26gWXO94_1TYBEQiUWZuTfqMNfULTbPnqYKgD2qoS7IVDZ66DrtOuVuKgRbxrGNCGmGcONDyAaGCNyQdhLyzB8A7Re3sinF6nHHtQ5QxYqaeKQDukzTscpK8beH-ZKgp1mAt39Nk=w612-h241-no)
+![](https://github.com/shyam9394/Stock-Market-Prediction/blob/master/Stock%20images/del-2.jpg?raw=true)
 
 Gives datatype of each column
 
@@ -241,7 +241,7 @@ Converting datatype of date to datetime 64
 `ax2.set_ylabel('Stock Price', fontsize = 12)`  
 `ax2.set_title('Delta Airlines Volume History')`
 
-![](https://lh3.googleusercontent.com/3BYqOoZKGOEAdJTi_oTD-6gvDTkArHC8cXg-97XIVGn_AGiv7dk_f7PHu8aUt5c_GvDgn1wBS6yxmGgOxugfQf95dECWKMRFCbH5LIEUGRbyPmTMks_5-eY33FUiNDt0lfnDjk_fjT4i0DbIhhIISzyJzjaxAqrf_xa2mr_dHYiE1dXd-vExJNtlhe91mPswfBLaQUbYCdNHVm6DOkAl1d2PQpwUJVm83KGI9KKdSL9h3zWrPUZ3Dohmk6YBx9soZsnMMNcv7SEYSvuGbBPpTbiCkRrTOrO1PuD42FwB7HYWPlkFu5gjoa63mocd7xnQvvtCi1zTjdmF4IIcapVSiUauPpgQBLv_7a7G-dlGsj18XKVi7DJOdsVIdIYNhZIcAp61VoosZ8KzxaD9UGhXDlrLRpdOEnPrM_SHbCi0Km89q__Sx9ohLBmKM9y2JtB6I22CD5IGXeGmPkfBB_hCvA6WK74PHlYv77Ggdwu0FcOLO4qieFUO1sIR-iAop0TIsd8QvAwLSxL79YalUI8G3F-ltrhOal24qLajhkskTcmzYGX5o__S5AD692vlOlhPfgm5f6gbJ83qF6nm88f1AWj_xR-cuXykM_vL4i8osdFoj1n7YXrP99QCVmAm-WE=w1400-h498-no)
+![](https://github.com/shyam9394/Stock-Market-Prediction/blob/master/Stock%20images/del-4.png?raw=true)
 
 Visualizing the close,low,high prices and volume of the present and past ebay stock.
 
@@ -290,12 +290,12 @@ Creating 365 future dates in addition to the existing dates on the dateframe (pp
 `ax1.axhline(y=50, color='b', linestyle='-')`
 `plt.show()`
 
-![](https://lh3.googleusercontent.com/m7bnNc2qwI2XcPpnuPPL7ltHD2gXMoHhjSum2XB5IVoZQV2d4UdsAugrtg_ihOpddo1aXTSnz1VUZNnqohGhHIeGUmER4AY47gGeENrqWBSfE-Hs1I7DvCKrZtgC_jP1Q1gH1lLthMj4Vm8WMUa8fXFW8PX_EcAjNZKgVJrM9xjw7ZIFcaM2RCbsUDy99lDyg54WokDGf3UiSFCc-UYV26kDOQSGXy_rOH6sKdrJRgeviSGJzvN1nero5XDTDQkOhzwIFPTb6CR-VCJl7npEpu4RoB4gDF7FTv06sjlfY0SHmiDfACoZ7e61SWz4Ls03Cr8nEUubfA48khBnm_TmdvUw3RCpocZcUFwsc4bCgWkpvot2liE9T93-D0bu2POBp1GzFJJmhdzLt9WcgFozogL6q5RhE0gm8DBVEhK6z1nuSdHtISmKZs-ERKAlACCuLozHkt9h1WKDxrR6JTgRdUWkyxiTucq1-nbrgvGx35qmFzTbYmNYjZojk_P9Xoz6UZPWZdQ-UDtxSCVbOESRkxsAMq8eS1YhnnJGTwAhuQIMBS1zQePMDfArI9L8QiYlrWEU6q18H2WGt7nhENuZZJocc2gF2IEhAJPNCPTXgAbsgAa5HNokZ6JkRNZxyXU=w1000-h598-no)
+![](https://github.com/shyam9394/Stock-Market-Prediction/blob/master/Stock%20images/del_5.png?raw=true)
 
 `fig2 = model_d.plot_components(forecast_d)`  
 `plt.show()`
 
-![](https://lh3.googleusercontent.com/9c7q5uz4sw5Z_0fYJImJK6rzU7U2hnRDUAUrLwBzuM9nwjw_plFMdzxJEw1NlddBiSE4UL9mYq3WxzCE6zTBLYZF_rETvvnkgGmFuJSIcooUyU9u2jG_w9hHfagHpspJsM9gJkWKnC6RqdosPSv7gI-D-XDEA171PgyYszHvTDoxNg-OiMPUMVbd0Fvi2tfmXR2BqiK9IL-eLzE5k58-Vilq8bg849aM0ONaCBLLOOEbJY4eXvFXiy2GNJzJqAMIWCUcCNUUC6zGzNJ6E8Vmrg-IFGvWta965q8E8VtsuzvE5ebcAvuvZEwRxTAM7A8FMW5S9N-A08tyWTy8F6Br5Jvps9TKCGHna9XlxtkTwRCtsEqkTzZMMqnEQkSbsUe2OB7GQ7b_HxkFv_vk6LMTC3A0s2hoWi3CqEKyorA6zbdO6AHRQYLX_gkWmoTnzCL0YEcT0kuVNhx3Ki3ZlVusO09An5gsHP-F2St6S5dvPWvL8NKzuwyhDKEtqahM_TeLx03gysZU5j-zLhEHXPxwo5k4FFkMcIwkBMl41e79rBBoN9FSjPPKaJTZ-qI-xSfIQi7k76FnjtgpZV10yQRYxPgg6snAoIXsf4lz4zb-DCI3U0HepBR8l3oeM7qHIQE=w891-h889-no)
+![](https://github.com/shyam9394/Stock-Market-Prediction/blob/master/Stock%20images/del_6.png?raw=true)
 
 `forecast_monthly = forecast_d.resample('M', on='ds').mean()`  
 `forecast_monthly = forecast_monthly.reset_index() `
@@ -401,9 +401,7 @@ Extracting month and year and putting it in the same column.
 
 
 
-![](https://lh3.googleusercontent.com/QDAcv-eUVBJMgb27TgF68Hu-ltRHqJG-oYocJZNTFkLf0gh3Bl3ikIPkhvHlReKlqIGLdEb1lTTz4IWybRWQyXCRMel2Gp1787OGuRPmfz4BIfrVMXV_tm0elIkdWr1AGee2gkPyfZFQfpVk3N4sVotBpoS4_ZcUIGa6oxzp6Cn0wNf575Q7LjeW7AknSf32KjXhlFEtrRY9TdUZd9m6Ikef7LZlE9L6UauGS7elKuw-ptNRwUhd9saWna82EwT5NU8cYuD0VYk6PLHjeCPx4rnu-Ornf0Hbe_pgFedLZXncl8uYqlSFwnVqp7K4osC7os8lJoeL5dRJYEL6GZsoQEjLz2-m14HBNLqt38FociYbhHRkjgbygbD-Kp66pWGaXlVJXgyXh3laqu7G0ORq1yYP3F9g0nQmTXQAPVEi-mYK1dprMF6DfMnkZRF7eRf9MCe5cGScq2siGhBZrNQbTj29zNPjLk4HC5_VVQbCkodGhtyNu580DBuuA9P3ONOGR8-F9V_4WWemrIz9Rin-MeANEgcKazbeNQQd-m9kxWqaQBML5TWiFzVuhQkckIdLd35rNQMgdkbx5IW1L-O7uzZH8amIHttxdZZPPrTG2YwGMGYe9yCiVrP-nmrhH4w=w1800-h11400-no)
-
-
+![](https://github.com/shyam9394/Stock-Market-Prediction/blob/master/Stock%20images/Figure_4.png?raw=true)
 
 
 
