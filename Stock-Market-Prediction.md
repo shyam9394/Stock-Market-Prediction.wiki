@@ -46,7 +46,7 @@ This library is used to handle various warning.
 ### Importing the dataset
 `stockdata = pd.read_csv('Stockprices.csv')`    
 
-![](https://github.com/shyam9394/Stock-Market-Prediction/blob/master/Stock%20images/2.jpg?raw=true)  
+![](https://github.com/shyam9394/Stock-Market-Prediction/blob/master/Stock%20images/2.jpg?raw=true)    
 
 The stock data was taken from Kaggle. The dataset contains stock prices of S&P companies between 2014 and 2018. 
 
@@ -61,7 +61,8 @@ The stock data was taken from Kaggle. The dataset contains stock prices of S&P c
 
 `ebay = stockdata.loc[stockdata["Name"]=="EBAY"]`    
 
-![](https://github.com/shyam9394/Stock-Market-Prediction/blob/master/Stock%20images/3.jpg?raw=true)
+![](https://github.com/shyam9394/Stock-Market-Prediction/blob/master/Stock%20images/3.jpg?raw=true)  
+ 
 Creating a new dataset that contains only 'EBAY' stocks
 
 `ebay.info()` 
@@ -191,7 +192,7 @@ Paypal was split from its parent company ebay on July 17, 2015, that led to a hu
 
 ![](https://lh3.googleusercontent.com/Jm9ULP0cZHNSr-1tSLCX9qEgH87s2IGQ9WaOoF0m-0FnxAm52mxc565-8gMy56nR2lJ1QHt01Qh1R4-s6m2n9EQ1cSqMOVJByrofW7W6rOKnjeixiuuEYjab4yvl4h3k63iCY-YaKZsIKvV2R2SXSK6i596t5GWGkR77VPfgGwtoctPVjYBsbNi8yh7iQxhES09pURF27Dh0YvI0k2e5_atqjv5rLHRmG9dyrM1dazQda-YycB6RoISM6PT7jJf5XEBKw8Pi3A-YL5t954pSraYx9AgX6PmDvegKKJry95w8I0XwNDjq5mqTegiO6XeT_xYn7lbvKXTjdInPvlKHmRkJyTwofy2kBEk0fS4hiD-7NdVEoE15oKUt8jiHGaWN4EaMzkpeNvyga7al2RgPp6ZvPJMd3Si82JysqEbIu2QyL0tm0qJaOCszBnIhS8s_vYjuuqXadG6Y2hGFScq0L_dPHz_aQUqcnYbBVsbytwf1EfGr08TJPl0bO5yeEzMqXY2la8qwVQAJPlkdu_4uR6a_6_D8_HqsdIC2_sI_fi121B5xkyt9Lt1Ppqy-uWwy15J4LmDJDl3iVGidViW_br3VwFbaJJhnFXjEaHpnkYLPXOnwp91EDbWMwHp0LNY=w586-h459-no)
 
-Creating a new dataset that contains only 'DAL' stocks
+Creating a new dataset that contains only 'DAL' stocks   
 `delta.info()`   
 
 ![](https://github.com/shyam9394/Stock-Market-Prediction/blob/master/Stock%20images/del-1.jpg?raw=true)
